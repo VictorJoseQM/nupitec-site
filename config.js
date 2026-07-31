@@ -23,8 +23,8 @@
    ===================================================================== */
 
 window.NUPITEC_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://mgcbxutultdswigjyxjy.supabase.co',
+  supabaseAnonKey: 'sb_publishable_kWBkD94Os8E2I94FF1VjMA_-VR1roBx',
 
   // Registrar visitas e cliques em "Comprar" no banco (métricas reais).
   // Deixe false se preferir não coletar nada.
