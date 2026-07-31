@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel da Nupitec</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/icones/favicon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --roxo:#5706F7;--roxo-escuro:#3B03A8;--roxo-claro:#F3EFFF;--borda:#E3DAFB;
+  --tinta:#130A2B;--cinza:#4A4260;--verde:#0F7A3D;--vermelho:#B3261E;--amarelo:#8A5B00;
+  --raio:16px;--sombra:0 2px 4px rgba(19,10,43,.04),0 12px 28px rgba(19,10,43,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F5FE;color:var(--tinta);font-family:Inter,'Segoe UI',system-ui,-apple-system,Arial,sans-serif;font-size:17px;line-height:1.6}
+img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em;margin:0 0 .4em;font-weight:800}
+:focus-visible{outline:4px solid #FFB703;outline-offset:2px;border-radius:6px}
+.container{max-width:1100px;margin-inline:auto;padding:0 20px}
+
+.topo{background:var(--roxo);color:#fff;padding:16px 0;position:sticky;top:0;z-index:20;box-shadow:0 4px 20px rgba(87,6,247,.25)}
+.topo .container{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.topo img{height:28px}
+.topo .tag{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 12px;border-radius:999px;font-size:.8em;font-weight:700}
+.topo .dir{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.topo .quem{font-size:.82em;opacity:.9;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--roxo);color:#fff;border:2px solid var(--roxo);border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;min-height:46px}
+.btn:hover{background:var(--roxo-escuro);border-color:var(--roxo-escuro)}
+.btn.claro{background:#fff;color:var(--roxo-escuro);border-color:#fff}
+.btn.claro:hover{background:#EFE9FF}
+.btn.linha{background:#fff;color:var(--roxo-escuro);border-color:var(--borda)}
+.btn.linha:hover{background:var(--roxo-claro)}
+.btn.perigo{background:#fff;color:var(--vermelho);border-color:#F2C9C6}
+.btn.perigo:hover{background:#FDECEA}
+.btn.pequeno{padding:8px 14px;min-height:40px;font-size:.9em}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.texto{background:none;border:none;color:var(--roxo-escuro);text-decoration:underline;padding:6px;min-height:0;font-weight:600;font-size:.9em}
+
+.cartao{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);box-shadow:var(--sombra);padding:24px;margin-bottom:22px}
+.aviso{border-radius:var(--raio);padding:18px 20px;margin-bottom:22px;border:1px solid}
+.aviso.info{background:#F3EFFF;border-color:var(--borda);color:var(--tinta)}
+.aviso.atencao{background:#FFF7E3;border-color:#F0DCA6;color:var(--amarelo)}
+.aviso.ok{background:#EAF6EF;border-color:#BFE3CD;color:var(--verde)}
+.aviso.erro{background:#FDECEA;border-color:#F2C9C6;color:var(--vermelho)}
+.aviso strong{display:block;margin-bottom:4px}
+.aviso ol{margin:8px 0 0;padding-left:1.3em}
+.aviso li{margin-bottom:6px}
+.aviso code{background:rgba(0,0,0,.06);padding:2px 6px;border-radius:6px;font-size:.9em}
+
+label{display:block;font-weight:700;font-size:.85em;margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;color:var(--cinza)}
+input[type=text],input[type=number],input[type=password],input[type=email],textarea,select{
+  width:100%;padding:12px 14px;border:2px solid var(--borda);border-radius:12px;font:inherit;background:#fff;color:var(--tinta)
+}
+input:focus,textarea:focus{border-color:var(--roxo);outline:none;box-shadow:0 0 0 4px rgba(87,6,247,.14)}
+textarea{min-height:110px;resize:vertical}
+.campo{margin-bottom:18px}
+.linha2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:640px){.linha2{grid-template-columns:1fr}}
+.check{display:flex;align-items:center;gap:10px;font-weight:600;text-transform:none;letter-spacing:0;font-size:1em;color:var(--tinta)}
+.check input{width:22px;height:22px;accent-color:var(--roxo)}
+.dica{font-size:.85em;color:var(--cinza);margin-top:6px}
+
+/* login / configuração */
+.centro{max-width:460px;margin:8vh auto;text-align:center;padding:0 16px}
+.centro .cartao{padding:36px}
+.centro img{height:38px;margin:0 auto 22px}
+.recado{font-size:.9em;border-radius:12px;padding:12px 14px;margin-bottom:16px;text-align:left;display:none}
+.recado.erro{background:#FDECEA;color:var(--vermelho);border:1px solid #F2C9C6;display:block}
+.recado.ok{background:#EAF6EF;color:var(--verde);border:1px solid #BFE3CD;display:block}
+
+/* lista de produtos */
+.item{display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:center;padding:16px;border:1px solid var(--borda);border-radius:14px;margin-bottom:12px;background:#fff}
+.item.inativo{opacity:.55;background:#FAFAFC}
+.item .mini{width:96px;height:72px;border-radius:10px;object-fit:cover;background:var(--roxo-claro)}
+.item h3{font-size:1.05rem;margin:0 0 2px}
+.item .meta{font-size:.88em;color:var(--cinza)}
+.item .preco{font-weight:800;color:var(--roxo)}
+.item .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:720px){.item{grid-template-columns:72px 1fr}.item .mini{width:72px;height:56px}.item .btns{grid-column:1/-1;justify-content:flex-start}}
+.pilula{display:inline-block;font-size:.75em;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--roxo-claro);color:var(--roxo-escuro);margin-left:6px}
+.pilula.off{background:#EEE;color:#666}
+
+/* estatísticas */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:20px}
+.stat{background:var(--roxo-claro);border:1px solid var(--borda);border-radius:14px;padding:18px}
+.stat strong{display:block;font-size:2rem;font-weight:900;letter-spacing:-.03em;color:var(--roxo-escuro)}
+.stat span{font-size:.86em;color:var(--cinza)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--borda);font-size:.94em}
+th{font-size:.78em;text-transform:uppercase;letter-spacing:.07em;color:var(--cinza)}
+
+/* modal */
+dialog{border:none;border-radius:20px;padding:0;max-width:640px;width:calc(100% - 32px);box-shadow:0 30px 80px rgba(19,10,43,.35)}
+dialog::backdrop{background:rgba(19,10,43,.55)}
+.modal-topo{display:flex;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--borda)}
+.modal-topo h2{margin:0;font-size:1.3rem}
+.modal-corpo{padding:24px;max-height:62vh;overflow:auto}
+.modal-pe{display:flex;gap:12px;justify-content:flex-end;padding:18px 24px;border-top:1px solid var(--borda);background:#FBFAFE;flex-wrap:wrap}
+.fechar{margin-left:auto;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--cinza);line-height:1;padding:4px 8px}
+.previa{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;border:2px dashed var(--borda);background:var(--roxo-claro)}
+
+.torrada{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--tinta);color:#fff;padding:14px 24px;border-radius:999px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.torrada.ver{opacity:1}
+.torrada.ruim{background:var(--vermelho)}
+.rodape-admin{text-align:center;color:var(--cinza);font-size:.85em;padding:30px 0 50px}
+.carregando{text-align:center;color:var(--cinza);padding:40px}
+</style>
+</head>
+<body>
+
+<!-- ====== PAINEL AINDA NÃO CONFIGURADO ====== -->
+<div id="tela-config" class="centro" hidden>
+  <div class="cartao">
+    <img src="assets/marca/logo-roxo.png" alt="Nupitec">
+    <h1 style="font-size:1.4rem">Painel ainda não configurado</h1>
+    <div class="aviso info" style="text-align:left;margin-top:18px">
+      Este painel só funciona com o banco de dados ligado — não existe senha guardada
+      dentro do site. Para ativar:
+      <ol>
+        <li>Rode o arquivo <code>supabase/instalacao.sql</code> no SQL Editor do Supabase.</li>
+        <li>Desligue o cadastro público em <strong>Authentication → Providers</strong>.</li>
+        <li>Crie as contas da equipe em <strong>Authentication → Users</strong>.</li>
+        <li>Preencha <code>supabaseUrl</code> e <code>supabaseAnonKey</code> no arquivo <code>config.js</code>.</li>
+      </ol>
+      O passo a passo completo está em <strong>docs/instalacao.md</strong>.
+    </div>
+  </div>
+</div>
+
+<!-- ====== LOGIN ====== -->
+<div id="tela-login" class="centro" hidden>
+  <div class="cartao">
+    <img src="assets/marca/logo-roxo.png" alt="Nupitec">
+    <h1 style="font-size:1.5rem">Painel de administração</h1>
+    <p style="color:#4A4260;font-size:.95em">Entre com a sua conta para gerenciar os produtos.</p>
+
+    <div class="recado" id="recado-login" role="alert"></div>
+
+    <form id="form-login">
+      <div class="campo" style="text-align:left">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" autocomplete="username" required placeholder="voce@nupitec.com">
+      </div>
+      <div class="campo" style="text-align:left">
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" autocomplete="current-password" required>
+      </div>
+      <button class="btn" type="submit" id="btn-entrar" style="width:100%">Entrar</button>
+    </form>
+
+    <button class="btn texto" type="button" id="btn-esqueci" style="margin-top:12px">Esqueci minha senha</button>
+  </div>
+  <p style="font-size:.85em;color:#4A4260">Cada pessoa tem a própria conta. Peça acesso a quem administra o projeto.</p>
+</div>
+
+<!-- ====== PAINEL ====== -->
+<div id="painel" hidden>
+  <header class="topo">
+    <div class="container">
+      <img src="assets/marca/logo-branco.png" alt="Nupitec">
+      <span class="tag">Painel</span>
+      <div class="dir">
+        <span class="quem" id="quem"></span>
+        <a class="btn claro pequeno" href="index.html" target="_blank" rel="noopener">Ver o site</a>
+        <button class="btn claro pequeno" id="btn-sair" type="button">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top:28px">
+
+    <div class="aviso ok">
+      <strong>Publicação automática</strong>
+      O que você salvar aqui aparece no site na mesma hora, para todos os visitantes.
+      Se não houver nenhum produto visível, o site mostra um aviso de manutenção.
+    </div>
+
+    <!-- PRODUTOS -->
+    <section class="cartao">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px">
+        <div>
+          <h2 style="margin:0">Produtos</h2>
+          <p style="margin:0;color:#4A4260;font-size:.92em" id="resumo-produtos">—</p>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn linha pequeno" id="btn-importar" type="button">Restaurar backup</button>
+          <button class="btn linha pequeno" id="btn-baixar" type="button">⬇ Baixar backup</button>
+          <button class="btn pequeno" id="btn-novo" type="button">+ Novo produto</button>
+        </div>
+      </div>
+      <div id="lista"><p class="carregando">Carregando…</p></div>
+      <input type="file" id="arquivo-import" accept="application/json,.json" hidden>
+    </section>
+
+    <!-- ESTATÍSTICAS -->
+    <section class="cartao">
+      <h2>Estatísticas</h2>
+      <p style="color:#4A4260;font-size:.92em;margin-top:-6px" id="sub-stats">
+        Números reais de todos os visitantes do site, vindos do banco.
+      </p>
+      <div class="stats" id="stats"></div>
+      <h3 style="font-size:1.05rem">Cliques em “Comprar” por produto</h3>
+      <div id="tabela-cliques"></div>
+    </section>
+
+    <p class="rodape-admin">Nupitec · conectado ao Supabase, com login por conta e publicação automática.</p>
+  </main>
+</div>
+
+<!-- ====== MODAL DE EDIÇÃO ====== -->
+<dialog id="modal">
+  <form method="dialog" id="form-produto">
+    <div class="modal-topo">
+      <h2 id="modal-titulo">Novo produto</h2>
+      <button class="fechar" type="button" id="btn-fechar" aria-label="Fechar">×</button>
+    </div>
+    <div class="modal-corpo">
+      <div class="campo">
+        <label for="f-nome">Nome do produto *</label>
+        <input type="text" id="f-nome" required maxlength="90" placeholder="Ex.: Balança audível">
+      </div>
+      <div class="campo">
+        <label for="f-desc">Descrição *</label>
+        <textarea id="f-desc" required maxlength="400" placeholder="Explique em poucas linhas para que serve e por que é acessível."></textarea>
+        <p class="dica"><span id="cont-desc">0</span>/400 caracteres</p>
+      </div>
+      <div class="linha2">
+        <div class="campo">
+          <label for="f-de">Preço original (R$)</label>
+          <input type="number" id="f-de" min="0" step="0.01" placeholder="250,00">
+          <p class="dica">Deixe vazio se não houver promoção.</p>
+        </div>
+        <div class="campo">
+          <label for="f-por">Preço de venda (R$) *</label>
+          <input type="number" id="f-por" min="0" step="0.01" required placeholder="99,99">
+        </div>
+      </div>
+      <div class="campo">
+        <label for="f-img">Foto do produto</label>
+        <img id="f-previa" class="previa" alt="Prévia da foto do produto" src="assets/produtos/balanca.svg">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn linha pequeno" type="button" id="btn-escolher-foto">Escolher foto do computador</button>
+          <button class="btn linha pequeno" type="button" id="btn-tirar-foto">Remover foto</button>
+        </div>
+        <input type="file" id="f-img" accept="image/*" hidden>
+        <p class="dica">A foto é reduzida e enviada para a nuvem ao salvar. Prefira uma imagem deitada (paisagem).</p>
+      </div>
+      <div class="campo">
+        <label class="check"><input type="checkbox" id="f-destaque"> Marcar como “Mais vendido”</label>
+      </div>
+      <div class="campo">
+        <label class="check"><input type="checkbox" id="f-ativo" checked> Mostrar este produto no site</label>
+      </div>
+    </div>
+    <div class="modal-pe">
+      <button class="btn linha" type="button" id="btn-cancelar">Cancelar</button>
+      <button class="btn" type="submit" id="btn-salvar">Salvar produto</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="torrada" id="torrada" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* =====================================================================
+     Este painel NÃO guarda senha nenhuma. A autenticação é feita pelo
+     Supabase: a senha viaja para o servidor, é conferida lá e volta um
+     token temporário. Sem o token, o banco recusa qualquer escrita.
+     ===================================================================== */
+
+  var CFG  = window.NUPITEC_CONFIG || {};
+  var API  = CFG.supabaseUrl ? String(CFG.supabaseUrl).replace(/\/+$/,'') : '';
+  var ANON = CFG.supabaseAnonKey || '';
+  var $ = function(id){ return document.getElementById(id); };
+
+  if(!API || !ANON){ $('tela-config').hidden = false; return; }
+
+  var produtos = [];
+  var editandoId = null;
+  var fotoAtual = '';
+  var arquivoFoto = null;
+  var sessao = null;
+
+  /* ---------- armazenamento seguro ---------- */
+  var _mem = {};
+  var LS = {
+    get: function(k){ try{ return localStorage.getItem(k); }catch(e){ return (k in _mem) ? _mem[k] : null; } },
+    set: function(k,v){ try{ localStorage.setItem(k,v); }catch(e){ _mem[k] = v; } },
+    del: function(k){ try{ localStorage.removeItem(k); }catch(e){ delete _mem[k]; } }
+  };
+
+  /* ---------- utilidades ---------- */
+  function torrada(msg, ruim){
+    var t = $('torrada'); t.textContent = msg;
+    t.classList.toggle('ruim', !!ruim); t.classList.add('ver');
+    clearTimeout(t._t); t._t = setTimeout(function(){ t.classList.remove('ver'); }, ruim ? 5000 : 2600);
+  }
+  function moeda(v){ return Number(v || 0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+  function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function slug(t){
+    return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+      .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40) || ('produto-' + Date.now());
+  }
+  function recado(txt, tipo){
+    var r = $('recado-login');
+    r.className = 'recado' + (txt ? ' ' + tipo : '');
+    r.textContent = txt || '';
+  }
+
+  /* =====================================================================
+     ACESSO AO BANCO
+     ===================================================================== */
+  function api(caminho, opcoes){
+    opcoes = opcoes || {};
+    var h = opcoes.headers || {};
+    h['apikey'] = ANON;
+    h['Authorization'] = 'Bearer ' + (sessao ? sessao.access_token : ANON);
+    if(opcoes.body && !h['Content-Type']) h['Content-Type'] = 'application/json';
+    opcoes.headers = h;
+    return fetch(API + caminho, opcoes).then(function(r){
+      if(r.status === 401 && sessao){ sair(); throw new Error('Sessão expirada. Entre de novo.'); }
+      return r.text().then(function(txt){
+        var dados = txt ? (function(){ try{ return JSON.parse(txt); }catch(e){ return txt; } })() : null;
+        if(!r.ok){
+          throw new Error((dados && (dados.message || dados.error_description || dados.msg)) || ('erro ' + r.status));
+        }
+        return dados;
+      });
+    });
+  }
+
+  function daLinha(p){
+    return { _id: p.id, id: p.slug, nome: p.nome, descricao: p.descricao,
+             precoDe: Number(p.preco_de) || 0, precoPor: Number(p.preco_por) || 0,
+             imagem: p.imagem, destaque: !!p.destaque, ativo: p.ativo !== false, ordem: p.ordem };
+  }
+  function praLinha(p, ordem){
+    return { slug: p.id, nome: p.nome, descricao: p.descricao,
+             preco_de: p.precoDe || 0, preco_por: p.precoPor,
+             imagem: p.imagem || '', destaque: !!p.destaque, ativo: p.ativo !== false,
+             ordem: (ordem == null ? (p.ordem || 0) : ordem) };
+  }
+
+  var Banco = {
+    listar: function(){
+      return api('/rest/v1/produtos?select=*&order=ordem.asc,criado_em.asc')
+        .then(function(l){ return (l || []).map(daLinha); });
+    },
+    criar: function(p, ordem){
+      return api('/rest/v1/produtos', {
+        method: 'POST', headers: { 'Prefer': 'return=representation' },
+        body: JSON.stringify(praLinha(p, ordem))
+      }).then(function(l){ return daLinha(l[0]); });
+    },
+    salvar: function(p, ordem){
+      return api('/rest/v1/produtos?id=eq.' + encodeURIComponent(p._id), {
+        method: 'PATCH', headers: { 'Prefer': 'return=representation' },
+        body: JSON.stringify(praLinha(p, ordem))
+      }).then(function(l){ return daLinha(l[0]); });
+    },
+    excluir: function(p){
+      return api('/rest/v1/produtos?id=eq.' + encodeURIComponent(p._id), { method: 'DELETE' });
+    },
+    reordenar: function(lista){
+      return Promise.all(lista.map(function(p, i){
+        if(p.ordem === i + 1) return Promise.resolve();
+        p.ordem = i + 1;
+        return api('/rest/v1/produtos?id=eq.' + encodeURIComponent(p._id), {
+          method: 'PATCH', body: JSON.stringify({ ordem: i + 1 })
+        });
+      }));
+    },
+    restaurar: function(linhas){
+      return api('/rest/v1/produtos?on_conflict=slug', {
+        method: 'POST',
+        headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify(linhas)
+      });
+    },
+    enviarFoto: function(arquivo, nomeBase){
+      var ext = (arquivo.type === 'image/png') ? 'png' : (arquivo.type === 'image/webp' ? 'webp' : 'jpg');
+      var caminho = slug(nomeBase || 'produto') + '-' + Date.now() + '.' + ext;
+      return fetch(API + '/storage/v1/object/produtos/' + caminho, {
+        method: 'POST',
+        headers: { 'apikey': ANON, 'Authorization': 'Bearer ' + sessao.access_token,
+                   'Content-Type': arquivo.type, 'x-upsert': 'true' },
+        body: arquivo
+      }).then(function(r){
+        if(!r.ok) return r.text().then(function(t){ throw new Error('Falha ao enviar a foto: ' + t); });
+        return API + '/storage/v1/object/public/produtos/' + caminho;
+      });
+    },
+    metricas: function(){ return api('/rest/v1/rpc/resumo_metricas', { method: 'POST', body: '{}' }); }
+  };
+
+  /* =====================================================================
+     LOGIN
+     ===================================================================== */
+  function entrar(){
+    $('tela-login').hidden = true;
+    $('painel').hidden = false;
+    if(sessao && sessao.email) $('quem').textContent = sessao.email;
+    carregar();
+    renderStats();
+  }
+
+  function guardarSessao(d){
+    sessao = { access_token: d.access_token, refresh_token: d.refresh_token,
+               expires_at: d.expires_at || (Math.floor(Date.now()/1000) + (d.expires_in || 3600)),
+               email: (d.user && d.user.email) || $('email').value.trim() };
+    LS.set('nupitec_sessao', JSON.stringify(sessao));
+  }
+  function renovar(refresh){
+    return fetch(API + '/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', headers: { 'apikey': ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: refresh })
+    }).then(function(r){ if(!r.ok) throw new Error('refresh'); return r.json(); })
+      .then(function(d){ guardarSessao(d); });
+  }
+
+  (function restaurarSessao(){
+    var s = null;
+    try{ s = JSON.parse(LS.get('nupitec_sessao') || 'null'); }catch(e){}
+    if(s && s.access_token && s.expires_at && s.expires_at * 1000 > Date.now() + 30000){
+      sessao = s; entrar(); return;
+    }
+    if(s && s.refresh_token){
+      renovar(s.refresh_token).then(entrar).catch(function(){
+        LS.del('nupitec_sessao'); $('tela-login').hidden = false;
+      });
+      return;
+    }
+    $('tela-login').hidden = false;
+  })();
+
+  $('form-login').addEventListener('submit', function(e){
+    e.preventDefault();
+    recado('');
+    var b = $('btn-entrar'); b.disabled = true; b.textContent = 'Entrando…';
+    fetch(API + '/auth/v1/token?grant_type=password', {
+      method: 'POST', headers: { 'apikey': ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: $('email').value.trim(), password: $('senha').value })
+    }).then(function(r){ return r.json().then(function(d){ return { ok: r.ok, d: d }; }); })
+      .then(function(res){
+        if(!res.ok){
+          var m = res.d.error_description || res.d.msg || res.d.message || 'Não consegui entrar.';
+          if(/invalid login/i.test(m)) m = 'E-mail ou senha incorretos.';
+          if(/email not confirmed/i.test(m)) m = 'Esta conta ainda não foi confirmada por e-mail.';
+          throw new Error(m);
+        }
+        guardarSessao(res.d);
+        $('senha').value = '';
+        entrar();
+      })
+      .catch(function(err){ recado(err.message, 'erro'); })
+      .then(function(){ b.disabled = false; b.textContent = 'Entrar'; });
+  });
+
+  $('btn-esqueci').addEventListener('click', function(){
+    var email = $('email').value.trim();
+    if(!email){ recado('Escreva o seu e-mail acima e clique de novo.', 'erro'); $('email').focus(); return; }
+    fetch(API + '/auth/v1/recover', {
+      method: 'POST', headers: { 'apikey': ANON, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    }).then(function(){
+      recado('Se este e-mail tiver conta, enviamos um link para criar uma senha nova. Confira a caixa de entrada e o spam.', 'ok');
+    }).catch(function(){ recado('Não consegui enviar agora. Tente daqui a pouco.', 'erro'); });
+  });
+
+  function sair(){
+    if(sessao){
+      fetch(API + '/auth/v1/logout', { method: 'POST',
+        headers: { 'apikey': ANON, 'Authorization': 'Bearer ' + sessao.access_token } }).catch(function(){});
+    }
+    LS.del('nupitec_sessao');
+    sessao = null;
+    location.reload();
+  }
+  $('btn-sair').addEventListener('click', function(){ sair(); });
+
+  /* =====================================================================
+     PRODUTOS
+     ===================================================================== */
+  function carregar(){
+    $('lista').innerHTML = '<p class="carregando">Carregando…</p>';
+    Banco.listar().then(function(l){ produtos = l; render(); })
+      .catch(function(err){
+        $('lista').innerHTML = '<div class="aviso erro"><strong>Não consegui carregar os produtos</strong>' +
+          esc(err.message) + '</div>';
+      });
+  }
+
+  function render(){
+    var lista = $('lista');
+    var ativos = produtos.filter(function(p){ return p.ativo !== false; }).length;
+    $('resumo-produtos').textContent = produtos.length + ' cadastrado(s) · ' + ativos + ' visível(is) no site';
+    if(!produtos.length){
+      lista.innerHTML = '<p style="text-align:center;color:#4A4260;background:#F3EFFF;border-radius:14px;padding:40px 20px">' +
+        'Nenhum produto cadastrado — o site está mostrando o aviso de manutenção. Clique em <strong>+ Novo produto</strong>.</p>';
+      return;
+    }
+    lista.innerHTML = produtos.map(function(p, i){
+      var de = Number(p.precoDe)||0, por = Number(p.precoPor)||0;
+      return '<div class="item' + (p.ativo === false ? ' inativo' : '') + '">' +
+        '<img class="mini" src="' + esc(p.imagem || 'assets/produtos/balanca.svg') + '" alt="">' +
+        '<div>' +
+          '<h3>' + esc(p.nome) + (p.destaque ? '<span class="pilula">Mais vendido</span>' : '') + (p.ativo === false ? '<span class="pilula off">Oculto</span>' : '') + '</h3>' +
+          '<div class="meta">' + esc((p.descricao||'').slice(0,90)) + ((p.descricao||'').length > 90 ? '…' : '') + '</div>' +
+          '<div class="meta"><span class="preco">' + moeda(por) + '</span>' + (de > por ? ' <s>' + moeda(de) + '</s>' : '') + '</div>' +
+        '</div>' +
+        '<div class="btns">' +
+          '<button class="btn linha pequeno" data-acao="subir" data-i="' + i + '" ' + (i===0?'disabled':'') + ' aria-label="Mover para cima">↑</button>' +
+          '<button class="btn linha pequeno" data-acao="descer" data-i="' + i + '" ' + (i===produtos.length-1?'disabled':'') + ' aria-label="Mover para baixo">↓</button>' +
+          '<button class="btn linha pequeno" data-acao="visivel" data-i="' + i + '">' + (p.ativo === false ? 'Mostrar' : 'Ocultar') + '</button>' +
+          '<button class="btn linha pequeno" data-acao="editar" data-i="' + i + '">Editar</button>' +
+          '<button class="btn perigo pequeno" data-acao="excluir" data-i="' + i + '">Excluir</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    lista.querySelectorAll('[data-acao]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var i = Number(b.dataset.i), a = b.dataset.acao;
+
+        if(a === 'editar'){ abrirModal(i); return; }
+
+        if(a === 'subir' || a === 'descer'){
+          var j = (a === 'subir') ? i - 1 : i + 1;
+          produtos.splice(j, 0, produtos.splice(i, 1)[0]);
+          render();
+          Banco.reordenar(produtos).catch(function(e){ torrada('Não salvou a ordem: ' + e.message, true); carregar(); });
+          return;
+        }
+
+        if(a === 'visivel'){
+          var p = produtos[i];
+          p.ativo = p.ativo === false;
+          render();
+          Banco.salvar(p, i + 1)
+            .then(function(){ torrada(p.ativo ? 'Produto visível no site' : 'Produto ocultado'); })
+            .catch(function(e){ torrada('Não salvou: ' + e.message, true); carregar(); });
+          return;
+        }
+
+        if(a === 'excluir'){
+          var alvo = produtos[i];
+          if(!confirm('Excluir “' + alvo.nome + '”? Isso não pode ser desfeito.')) return;
+          produtos.splice(i,1); render();
+          Banco.excluir(alvo)
+            .then(function(){ torrada('Produto excluído'); })
+            .catch(function(e){ torrada('Não excluiu: ' + e.message, true); carregar(); });
+        }
+      });
+    });
+  }
+
+  /* ---------- modal ---------- */
+  var modal = $('modal');
+
+  function abrirModal(i){
+    var p = (typeof i === 'number') ? produtos[i] : null;
+    editandoId = (typeof i === 'number') ? i : null;
+    arquivoFoto = null;
+    $('modal-titulo').textContent = p ? 'Editar produto' : 'Novo produto';
+    $('f-nome').value = p ? p.nome : '';
+    $('f-desc').value = p ? p.descricao : '';
+    $('f-de').value = p && p.precoDe ? p.precoDe : '';
+    $('f-por').value = p && p.precoPor ? p.precoPor : '';
+    $('f-destaque').checked = !!(p && p.destaque);
+    $('f-ativo').checked = p ? p.ativo !== false : true;
+    fotoAtual = p ? (p.imagem || '') : '';
+    $('f-previa').src = fotoAtual || 'assets/produtos/balanca.svg';
+    $('cont-desc').textContent = ($('f-desc').value || '').length;
+    modal.showModal();
+    $('f-nome').focus();
+  }
+  $('btn-novo').addEventListener('click', function(){ abrirModal(); });
+  $('btn-fechar').addEventListener('click', function(){ modal.close(); });
+  $('btn-cancelar').addEventListener('click', function(){ modal.close(); });
+  $('f-desc').addEventListener('input', function(){ $('cont-desc').textContent = this.value.length; });
+
+  $('btn-escolher-foto').addEventListener('click', function(){ $('f-img').click(); });
+  $('btn-tirar-foto').addEventListener('click', function(){
+    fotoAtual = ''; arquivoFoto = null; $('f-previa').src = 'assets/produtos/balanca.svg';
+  });
+  $('f-img').addEventListener('change', function(){
+    var arq = this.files && this.files[0];
+    if(!arq) return;
+    var leitor = new FileReader();
+    leitor.onload = function(ev){
+      var im = new Image();
+      im.onload = function(){
+        var max = 1000, w = im.width, h = im.height;
+        if(w > max){ h = Math.round(h * max / w); w = max; }
+        var c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        c.getContext('2d').drawImage(im, 0, 0, w, h);
+        $('f-previa').src = c.toDataURL('image/jpeg', 0.82);
+        c.toBlob(function(b){ arquivoFoto = b; }, 'image/jpeg', 0.82);
+        torrada('Foto carregada');
+      };
+      im.onerror = function(){ torrada('Não consegui ler essa imagem.', true); };
+      im.src = ev.target.result;
+    };
+    leitor.readAsDataURL(arq);
+    this.value = '';
+  });
+
+  $('form-produto').addEventListener('submit', function(e){
+    e.preventDefault();
+    var nome = $('f-nome').value.trim();
+    var por = parseFloat($('f-por').value);
+    if(!nome || isNaN(por)){ torrada('Preencha o nome e o preço de venda.', true); return; }
+    var de = parseFloat($('f-de').value);
+
+    var b = $('btn-salvar'); b.disabled = true; b.textContent = 'Salvando…';
+
+    var antigo = editandoId !== null ? produtos[editandoId] : null;
+    var obj = {
+      _id: antigo ? antigo._id : undefined,
+      id: antigo ? antigo.id : slug(nome),
+      nome: nome,
+      descricao: $('f-desc').value.trim(),
+      precoDe: isNaN(de) ? 0 : de,
+      precoPor: por,
+      imagem: (antigo && !arquivoFoto) ? fotoAtual : (fotoAtual || 'assets/produtos/balanca.svg'),
+      destaque: $('f-destaque').checked,
+      ativo: $('f-ativo').checked
+    };
+
+    (arquivoFoto ? Banco.enviarFoto(arquivoFoto, nome).then(function(url){ obj.imagem = url; })
+                 : Promise.resolve())
+      .then(function(){
+        var ordem = (editandoId !== null) ? (editandoId + 1) : (produtos.length + 1);
+        return antigo ? Banco.salvar(obj, ordem) : Banco.criar(obj, ordem);
+      })
+      .then(function(salvo){
+        if(editandoId !== null) produtos[editandoId] = salvo;
+        else produtos.push(salvo);
+        render(); modal.close();
+        torrada(editandoId !== null ? 'Produto atualizado' : 'Produto adicionado');
+        arquivoFoto = null;
+      })
+      .catch(function(err){
+        var m = err.message || 'erro';
+        if(/duplicate key|already exists/i.test(m)) m = 'Já existe um produto com esse nome.';
+        torrada('Não salvou: ' + m, true);
+      })
+      .then(function(){ b.disabled = false; b.textContent = 'Salvar produto'; });
+  });
+
+  /* ---------- backup ---------- */
+  $('btn-baixar').addEventListener('click', function(){
+    var limpos = produtos.map(function(p, i){
+      return { id: p.id, nome: p.nome, descricao: p.descricao, precoDe: p.precoDe,
+               precoPor: p.precoPor, imagem: p.imagem, destaque: !!p.destaque,
+               ativo: p.ativo !== false, ordem: i + 1 };
+    });
+    var blob = new Blob([JSON.stringify({ atualizadoEm: new Date().toISOString().slice(0,10), produtos: limpos }, null, 2)],
+                        { type:'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'nupitec-backup.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+    torrada('Backup baixado. Guarde em lugar seguro.');
+  });
+
+  $('btn-importar').addEventListener('click', function(){ $('arquivo-import').click(); });
+  $('arquivo-import').addEventListener('change', function(){
+    var arq = this.files && this.files[0]; if(!arq) return;
+    var l = new FileReader();
+    l.onload = function(ev){
+      var d;
+      try{
+        d = JSON.parse(ev.target.result);
+        if(!Array.isArray(d.produtos) || !d.produtos.length) throw new Error('formato');
+      }catch(err){ torrada('Arquivo inválido. Use um backup gerado aqui.', true); return; }
+
+      if(!confirm('Restaurar ' + d.produtos.length + ' produto(s) do backup?\n\n' +
+                  'Produtos com o mesmo nome serão sobrescritos. Os que não estiverem no arquivo continuam como estão.')) return;
+
+      Banco.restaurar(d.produtos.map(function(p, i){ return praLinha(p, p.ordem || i + 1); }))
+        .then(function(){ torrada('Backup restaurado'); carregar(); })
+        .catch(function(e){ torrada('Não restaurou: ' + e.message, true); });
+    };
+    l.readAsText(arq); this.value = '';
+  });
+
+  /* =====================================================================
+     ESTATÍSTICAS
+     ===================================================================== */
+  function renderStats(){
+    Banco.metricas().then(function(m){
+      $('stats').innerHTML = [
+        { v: m.visitas || 0,       r: 'Visitas no total' },
+        { v: m.visitas_hoje || 0,  r: 'Visitas hoje' },
+        { v: m.visitas_7dias || 0, r: 'Visitas nos últimos 7 dias' },
+        { v: m.cliques || 0,       r: 'Cliques em “Comprar”' },
+        { v: m.ultima_visita ? new Date(m.ultima_visita).toLocaleString('pt-BR') : '—', r: 'Última visita', p: true }
+      ].map(function(i){
+        return '<div class="stat"><strong' + (i.p ? ' style="font-size:1.05rem;line-height:1.4"' : '') + '>' +
+               esc(i.v) + '</strong><span>' + esc(i.r) + '</span></div>';
+      }).join('');
+
+      var linhas = m.por_produto || [];
+      $('tabela-cliques').innerHTML = linhas.length
+        ? '<table><thead><tr><th>Produto</th><th style="text-align:right">Cliques</th></tr></thead><tbody>' +
+          linhas.map(function(l){
+            return '<tr><td>' + esc(l.produto) + '</td><td style="text-align:right;font-weight:800">' + l.total + '</td></tr>';
+          }).join('') + '</tbody></table>'
+        : '<p style="color:#4A4260;font-size:.94em">Ainda não há cliques registrados.</p>';
+    }).catch(function(err){
+      $('sub-stats').textContent = 'Não consegui ler as métricas (' + err.message +
+        '). Verifique se a seção 4 do instalacao.sql foi executada.';
+      $('stats').innerHTML = ''; $('tabela-cliques').innerHTML = '';
+    });
+  }
+})();
+</script>
+</body>
+</html>

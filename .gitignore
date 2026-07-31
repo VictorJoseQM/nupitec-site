@@ -1,0 +1,26 @@
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Hospedagem
+.netlify/
+.vercel/
+
+# Node (o projeto não usa, mas evita acidentes)
+node_modules/
+npm-debug.log*
+
+# Backups baixados pelo painel
+nupitec-backup*.json
+
+# Configuração local com chaves reais.
+# O config.js versionado fica com os campos em branco, servindo de modelo.
+# Se preferir manter as suas chaves fora do repositório, descomente a linha:
+# config.js

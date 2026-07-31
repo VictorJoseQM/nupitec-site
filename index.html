@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nupitec — Tecnologia que inclui, autonomia que transforma</title>
+<meta name="description" content="A Nupitec desenvolve instrumentos de medida audíveis — balança, trena e sensores — para promover acessibilidade, inclusão e autonomia de pessoas com deficiência visual.">
+<meta name="theme-color" content="#5706F7">
+<link rel="icon" href="assets/icones/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nupitec — Tecnologia que inclui, autonomia que transforma">
+<meta property="og:description" content="Instrumentos de medida audíveis para acessibilidade, inclusão e autonomia.">
+<meta property="og:image" content="assets/social/og.png">
+<meta property="og:locale" content="pt_BR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --roxo:#5706F7;
+  --roxo-escuro:#3B03A8;
+  --roxo-claro:#F3EFFF;
+  --roxo-borda:#DDD1FF;
+  --tinta:#130A2B;
+  --cinza:#4A4260;
+  --branco:#fff;
+  --raio:20px;
+  --sombra:0 2px 4px rgba(19,10,43,.04), 0 12px 28px rgba(19,10,43,.07);
+  --sombra-alta:0 4px 8px rgba(19,10,43,.06), 0 24px 48px rgba(19,10,43,.12);
+  --fonte:1rem;
+  --max:1180px;
+}
+html[data-contraste="alto"]{
+  --roxo:#3B009E;
+  --roxo-escuro:#23005E;
+  --roxo-claro:#fff;
+  --roxo-borda:#000;
+  --tinta:#000;
+  --cinza:#000;
+  --sombra:0 0 0 2px #000;
+  --sombra-alta:0 0 0 3px #000;
+}
+html[data-contraste="alto"] .cartao,
+html[data-contraste="alto"] .painel{border:2px solid #000 !important}
+html[data-contraste="alto"] .hero{background:#23005E !important}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+body{
+  margin:0;background:var(--branco);color:var(--tinta);
+  font-family:Inter,'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  font-size:calc(1.125rem * var(--fonte));line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:var(--roxo-escuro)}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:900;letter-spacing:-.035em}
+h2{font-size:clamp(1.9rem,4vw,3rem)}
+h3{font-size:clamp(1.25rem,2.2vw,1.6rem)}
+p{margin:0 0 1.1em}
+.container{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:22px}
+.secao{padding:clamp(64px,9vw,120px) 0}
+
+/* ---------- Foco visível ---------- */
+:focus-visible{outline:4px solid #FFB703;outline-offset:3px;border-radius:6px}
+html[data-contraste="alto"] :focus-visible{outline:4px solid #000;background:#FFD84D !important;color:#000 !important}
+
+/* ---------- Pular para o conteúdo ---------- */
+.pular{position:absolute;left:-9999px;top:0;z-index:200;background:var(--tinta);color:#fff;padding:14px 22px;border-radius:0 0 12px 0;font-weight:700}
+.pular:focus{left:0}
+
+/* ---------- Barra de acessibilidade ---------- */
+.barra-acess{background:var(--tinta);color:#fff;font-size:.86em}
+.barra-acess .container{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;padding-block:8px}
+.barra-acess .rotulo{margin-right:auto;opacity:.85;font-weight:500}
+.btn-acess{
+  background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;padding:6px 14px;font:inherit;font-weight:600;cursor:pointer;display:inline-flex;gap:7px;align-items:center;
+}
+.btn-acess:hover{background:rgba(255,255,255,.22)}
+.btn-acess[aria-pressed="true"]{background:#fff;color:var(--tinta)}
+
+/* ---------- Cabeçalho ---------- */
+.topo{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid #EDE8FA}
+html[data-contraste="alto"] .topo{background:#fff;border-bottom:3px solid #000}
+.topo .container{display:flex;align-items:center;gap:20px;padding-block:14px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+.marca img{height:34px;width:auto}
+.nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.nav a{
+  text-decoration:none;color:var(--tinta);font-weight:600;padding:10px 14px;border-radius:12px;font-size:.95em;
+}
+.nav a:hover{background:var(--roxo-claro);color:var(--roxo-escuro)}
+.nav a.btn,.nav a.btn:hover{color:#fff}
+.btn-menu{display:none;margin-left:auto;background:none;border:2px solid var(--roxo-borda);border-radius:12px;padding:9px 12px;cursor:pointer;color:var(--tinta);font:inherit;font-weight:700}
+@media (max-width:880px){
+  .btn-menu{display:block}
+  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;padding:12px;border-bottom:1px solid #EDE8FA;box-shadow:var(--sombra)}
+  .nav.aberto{display:flex}
+  .nav a{padding:14px}
+  .nav .btn{text-align:center}
+}
+
+/* ---------- Botões ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--roxo);color:#fff;text-decoration:none;font-weight:700;
+  padding:15px 28px;border-radius:999px;border:2px solid var(--roxo);cursor:pointer;font:inherit;font-weight:700;
+  transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
+  min-height:52px;
+}
+.btn:hover{background:var(--roxo-escuro);border-color:var(--roxo-escuro);transform:translateY(-2px);box-shadow:0 10px 24px rgba(87,6,247,.28)}
+.btn.secundario{background:transparent;color:var(--roxo-escuro);border-color:var(--roxo-borda)}
+.btn.secundario:hover{background:var(--roxo-claro);color:var(--roxo-escuro);box-shadow:none}
+.btn.claro{background:#fff;color:var(--roxo-escuro);border-color:#fff}
+.btn.claro:hover{background:#F0EAFF;color:var(--roxo-escuro)}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:radial-gradient(1000px 600px at 15% -10%, #7B3BFF 0%, transparent 60%), linear-gradient(135deg,#5706F7 0%,#3B03A8 100%);
+  color:#fff;position:relative;overflow:hidden;
+}
+.hero .container{position:relative;z-index:2;padding-block:clamp(72px,11vw,140px)}
+.hero-grade{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+@media (max-width:900px){.hero-grade{grid-template-columns:1fr;gap:40px}}
+.hero h1{color:#fff;margin-bottom:.35em}
+.hero .lide{font-size:clamp(1.1rem,2vw,1.35rem);color:#E7DDFF;max-width:36ch}
+.selo{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 16px;border-radius:999px;font-size:.85em;font-weight:600;margin-bottom:26px}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.hero-logo{display:flex;justify-content:center}
+.hero-logo img{width:min(100%,420px);filter:drop-shadow(0 20px 50px rgba(0,0,0,.28))}
+.hero-numeros{display:flex;flex-wrap:wrap;gap:36px;margin-top:56px;padding-top:32px;border-top:1px solid rgba(255,255,255,.22)}
+.hero-numeros div strong{display:block;font-size:2rem;font-weight:900;letter-spacing:-.03em}
+.hero-numeros div span{color:#D9CBFF;font-size:.92em}
+
+/* ---------- Faixa de valores ---------- */
+.valores{background:var(--roxo-claro);border-block:1px solid var(--roxo-borda)}
+.valores .container{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-block:44px}
+@media (max-width:820px){.valores .container{grid-template-columns:1fr;gap:22px}}
+.valor{display:flex;gap:16px;align-items:flex-start}
+.valor .ico{flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:var(--roxo);display:grid;place-items:center;color:#fff}
+.valor h3{font-size:1.05rem;margin-bottom:.2em}
+.valor p{margin:0;color:var(--cinza);font-size:.95em}
+
+/* ---------- Títulos de seção ---------- */
+.cabecalho-secao{max-width:60ch;margin-bottom:52px}
+.olho{color:var(--roxo);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78em;margin-bottom:12px}
+.cabecalho-secao p{color:var(--cinza);font-size:1.05em;margin:0}
+
+/* ---------- Produtos ---------- */
+.grade-produtos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.cartao{
+  background:#fff;border:1px solid #EDE8FA;border-radius:var(--raio);overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--sombra);transition:transform .18s ease, box-shadow .18s ease;
+}
+.cartao:hover{transform:translateY(-4px);box-shadow:var(--sombra-alta)}
+.cartao .capa{position:relative;aspect-ratio:4/3;background:var(--roxo-claro)}
+.cartao .capa img{width:100%;height:100%;object-fit:cover}
+.tag-desconto{position:absolute;top:14px;left:14px;background:#0F7A3D;color:#fff;font-weight:800;font-size:.8em;padding:6px 12px;border-radius:999px}
+.tag-destaque{position:absolute;top:14px;right:14px;background:var(--tinta);color:#fff;font-weight:700;font-size:.78em;padding:6px 12px;border-radius:999px}
+.cartao .corpo{padding:24px;display:flex;flex-direction:column;flex:1;gap:12px}
+.cartao h3{margin:0}
+.cartao .desc{color:var(--cinza);font-size:.95em;margin:0;flex:1}
+.precos{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.preco-de{color:var(--cinza);text-decoration:line-through;font-size:.95em}
+.preco-por{font-size:1.9rem;font-weight:900;color:var(--roxo);letter-spacing:-.03em}
+.cartao .acoes{display:flex;gap:10px;flex-wrap:nowrap;align-items:stretch}
+.cartao .acoes .btn{flex:1 1 auto;padding:13px 18px;min-height:52px}
+.btn-ouvir{
+  background:var(--roxo-claro);border:2px solid var(--roxo-borda);color:var(--roxo-escuro);
+  border-radius:999px;width:52px;min-width:52px;min-height:52px;height:auto;align-self:stretch;
+  display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0;
+}
+.btn-ouvir:hover{background:#E7DEFF}
+.vazio{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--cinza);background:var(--roxo-claro);border-radius:var(--raio)}
+
+/* ---------- Estado de manutenção ---------- */
+.faixa-manutencao{background:#8A5B00;color:#fff;text-align:center;font-weight:700;font-size:.92em;padding:12px 20px}
+html[data-contraste="alto"] .faixa-manutencao{background:#000}
+.manutencao{
+  grid-column:1/-1;text-align:center;padding:clamp(44px,7vw,72px) 28px;
+  background:var(--roxo-claro);border:2px solid var(--roxo-borda);border-radius:var(--raio);
+}
+.manutencao-ico{
+  width:76px;height:76px;border-radius:50%;background:var(--roxo);color:#fff;
+  display:grid;place-items:center;margin:0 auto 22px;
+}
+.manutencao h3{margin-bottom:.35em}
+.manutencao p{color:var(--cinza);max-width:52ch;margin-inline:auto}
+.manutencao-acoes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.manutencao-motivo{
+  margin-top:26px;font-size:.82em;color:var(--cinza);opacity:.8;
+  border-top:1px dashed var(--roxo-borda);padding-top:18px;
+}
+
+/* ---------- Sobre ---------- */
+.sobre{background:var(--roxo-claro)}
+.sobre-grade{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media (max-width:900px){.sobre-grade{grid-template-columns:1fr;gap:36px}}
+.painel{background:#fff;border:1px solid var(--roxo-borda);border-radius:var(--raio);padding:32px;box-shadow:var(--sombra)}
+.painel ul{margin:0;padding-left:1.2em;color:var(--cinza)}
+.painel li{margin-bottom:.6em}
+.equipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:52px}
+.pessoa{background:#fff;border:1px solid var(--roxo-borda);border-radius:var(--raio);padding:26px;text-align:center}
+.avatar{width:84px;height:84px;border-radius:50%;background:var(--roxo);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.7rem;margin:0 auto 16px}
+.pessoa strong{display:block;font-size:1.02em}
+.pessoa span{color:var(--cinza);font-size:.9em}
+
+/* ---------- Contato ---------- */
+.contato-grade{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media (max-width:900px){.contato-grade{grid-template-columns:1fr}}
+.lista-contato{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.lista-contato li{display:flex;gap:16px;align-items:flex-start}
+.lista-contato .ico{flex:0 0 auto;width:46px;height:46px;border-radius:13px;background:var(--roxo-claro);color:var(--roxo-escuro);display:grid;place-items:center;border:1px solid var(--roxo-borda)}
+.lista-contato strong{display:block;font-size:.82em;text-transform:uppercase;letter-spacing:.1em;color:var(--cinza);font-weight:800}
+.lista-contato a{color:var(--tinta);text-decoration:none;font-weight:700;font-size:1.05em}
+.lista-contato a:hover{color:var(--roxo);text-decoration:underline}
+.horarios{list-style:none;margin:14px 0 0;padding:0}
+.horarios li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--roxo-borda)}
+.horarios li:last-child{border-bottom:0}
+.horarios span:last-child{font-weight:700}
+
+/* ---------- Chamada final ---------- */
+.cta{background:linear-gradient(135deg,#5706F7 0%,#3B03A8 100%);color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#E2D6FF;max-width:52ch;margin-inline:auto}
+
+/* ---------- Rodapé ---------- */
+.rodape{background:var(--tinta);color:#B9B1CE;padding-block:56px 30px;font-size:.94em}
+.rodape .container{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+@media (max-width:820px){.rodape .container{grid-template-columns:1fr;gap:28px}}
+.rodape img{height:32px;margin-bottom:16px}
+.rodape h4{color:#fff;font-size:.82em;text-transform:uppercase;letter-spacing:.12em;margin:0 0 14px}
+.rodape a{color:#D6CFE8;text-decoration:none;display:block;padding:5px 0}
+.rodape a:hover{color:#fff;text-decoration:underline}
+.rodape .fim{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.14);margin-top:22px;padding-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.9em}
+
+/* ---------- Acessibilidade flutuante (só no celular) ---------- */
+.acess-movel{display:none}
+@media (max-width:880px){
+  .barra-acess{display:none}
+  .acess-movel{display:block}
+}
+.acess-fab{
+  position:fixed;left:16px;bottom:16px;z-index:95;
+  width:60px;height:60px;border-radius:50%;border:3px solid #fff;
+  background:var(--roxo);color:#fff;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 10px 28px rgba(19,10,43,.32);padding:0;
+}
+.acess-fab:hover,.acess-fab[aria-expanded="true"]{background:var(--roxo-escuro)}
+html[data-contraste="alto"] .acess-fab{background:#000;border-color:#fff}
+.acess-painel{
+  position:fixed;left:16px;bottom:88px;z-index:96;
+  width:min(300px,calc(100vw - 32px));
+  background:#fff;border:2px solid var(--roxo-borda);border-radius:20px;
+  box-shadow:0 20px 50px rgba(19,10,43,.28);padding:18px;
+}
+html[data-contraste="alto"] .acess-painel{border-color:#000;border-width:3px}
+.acess-painel h2{font-size:1.02rem;margin:0 0 14px;letter-spacing:-.01em}
+.acess-linha{margin-bottom:16px}
+.acess-linha:last-child{margin-bottom:0}
+.acess-linha > span{
+  display:block;font-size:.78em;font-weight:800;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--cinza);margin-bottom:8px;
+}
+.acess-grupo{display:flex;gap:8px}
+.acess-btn{
+  flex:1;background:var(--roxo-claro);border:2px solid var(--roxo-borda);color:var(--roxo-escuro);
+  border-radius:14px;padding:12px 10px;font:inherit;font-weight:800;cursor:pointer;
+  min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:.95em;
+}
+.acess-btn:hover{background:#E7DEFF}
+.acess-btn[aria-pressed="true"]{background:var(--roxo);border-color:var(--roxo);color:#fff}
+html[data-contraste="alto"] .acess-btn{background:#fff;border-color:#000;color:#000}
+html[data-contraste="alto"] .acess-btn[aria-pressed="true"]{background:#000;color:#fff}
+.acess-fechar{
+  width:100%;margin-top:14px;background:none;border:none;color:var(--cinza);
+  font:inherit;font-size:.88em;font-weight:600;cursor:pointer;padding:8px;text-decoration:underline;
+}
+
+/* ---------- WhatsApp flutuante ---------- */
+.zap{position:fixed;right:20px;bottom:20px;z-index:90;background:#0F7A3D;color:#fff;border-radius:999px;padding:15px 22px;display:inline-flex;gap:10px;align-items:center;text-decoration:none;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.24)}
+.zap:hover{background:#0A5C2D;color:#fff}
+@media (max-width:600px){.zap{padding:15px;right:14px;bottom:14px} .zap span{display:none}}
+
+.so-leitor{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo principal</a>
+
+<!-- BARRA DE ACESSIBILIDADE -->
+<div class="barra-acess" role="region" aria-label="Ferramentas de acessibilidade">
+  <div class="container">
+    <span class="rotulo">Acessibilidade</span>
+    <button class="btn-acess" id="btn-menos" type="button" aria-label="Diminuir o tamanho da letra">A−</button>
+    <button class="btn-acess" id="btn-normal" type="button" aria-label="Voltar ao tamanho normal da letra">A</button>
+    <button class="btn-acess" id="btn-mais" type="button" aria-label="Aumentar o tamanho da letra">A+</button>
+    <button class="btn-acess" id="btn-contraste" type="button" aria-pressed="false">Alto contraste</button>
+    <button class="btn-acess" id="btn-ler" type="button" aria-pressed="false">▶ Ouvir a página</button>
+  </div>
+</div>
+
+<p class="faixa-manutencao" id="faixa-manutencao" role="status" hidden>
+  ⚠ Nossa loja está em manutenção no momento. Fale com a gente pelo WhatsApp (98) 9 8715-4590.
+</p>
+
+<!-- CABEÇALHO -->
+<header class="topo">
+  <div class="container">
+    <a class="marca" href="#inicio" aria-label="Nupitec — página inicial">
+      <img src="assets/marca/logo-roxo.png" alt="Nupitec">
+    </a>
+    <button class="btn-menu" id="btn-menu" type="button" aria-expanded="false" aria-controls="nav">☰ Menu</button>
+    <nav class="nav" id="nav" aria-label="Menu principal">
+      <a href="#produtos">Produtos</a>
+      <a href="#sobre">Sobre nós</a>
+      <a href="#contato">Contato</a>
+      <a class="btn" href="#produtos" style="padding:11px 22px;min-height:0">Comprar</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-grade">
+        <div>
+          <span class="selo">♿ Tecnologia assistiva feita no Maranhão</span>
+          <h1>Tecnologia que inclui, autonomia que transforma.</h1>
+          <p class="lide">Instrumentos de medida <strong>audíveis</strong> que devolvem independência a pessoas com deficiência visual — em casa, no estudo e no trabalho.</p>
+          <div class="hero-acoes">
+            <a class="btn claro" href="#produtos">Ver produtos</a>
+            <a class="btn" href="https://wa.me/5598987154590?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Nupitec%20e%20quero%20saber%20mais%20sobre%20os%20produtos." target="_blank" rel="noopener" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5)">Falar no WhatsApp</a>
+          </div>
+          <div class="hero-numeros">
+            <div><strong>2024</strong><span>Ano de fundação</span></div>
+            <div><strong id="num-produtos">4</strong><span>Produtos acessíveis</span></div>
+            <div><strong>IFMA</strong><span>Fábrica de Inovação</span></div>
+          </div>
+        </div>
+        <div class="hero-logo">
+          <img src="assets/marca/logo-branco.png" alt="Logotipo da Nupitec" width="420">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section class="valores" aria-label="Nossos diferenciais" data-esconder-em-manutencao>
+    <div class="container">
+      <div class="valor">
+        <span class="ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+        </span>
+        <div><h3>Leitura sonora</h3><p>Todo resultado é falado em voz alta. Nada de depender do visor.</p></div>
+      </div>
+      <div class="valor">
+        <span class="ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <div><h3>Preço justo</h3><p>Desenvolvido dentro de um instituto público, sem custo de intermediário.</p></div>
+      </div>
+      <div class="valor">
+        <span class="ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.8 8.6 9 9 5.2-.4 9-4 9-9V7l-9-5z"/></svg>
+        </span>
+        <div><h3>Feito com pesquisa</h3><p>Projetos publicados em eventos científicos, testados com quem usa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section class="secao" id="produtos" aria-labelledby="tit-produtos">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <p class="olho">Nossos produtos</p>
+        <h2 id="tit-produtos">Instrumentos que falam com você</h2>
+        <p>Cada equipamento anuncia a medição em voz alta. Escolha o seu e finalize a compra direto pelo WhatsApp — atendemos e explicamos tudo antes.</p>
+      </div>
+      <div class="grade-produtos" id="grade-produtos" aria-live="polite">
+        <p class="vazio">Carregando produtos…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="secao sobre" id="sobre" aria-labelledby="tit-sobre" data-esconder-em-manutencao>
+    <div class="container">
+      <div class="sobre-grade">
+        <div>
+          <p class="olho">Sobre nós</p>
+          <h2 id="tit-sobre">Somos a Nupitec</h2>
+          <p>Desde <strong>2024</strong>, a Nupitec desenvolve projetos voltados à inclusão e à acessibilidade. Fundada por <strong>Dª Christiane Lima Ferreira Lemos</strong> em parceria com os alunos da Fábrica de Inovação do <strong>IFMA – Maracanã</strong>, oferecemos soluções para pessoas com deficiência visual, promovendo mais inclusão, autonomia e participação na sociedade.</p>
+          <p>Nossa equipe é formada por estudantes de graduação e uma doutora da área tecnológica, todos preparados para desenvolver recursos acessíveis por meio de instrumentos auditivos e tecnologias inclusivas.</p>
+        </div>
+        <div class="painel">
+          <h3>No que acreditamos</h3>
+          <ul>
+            <li><strong>Autonomia primeiro.</strong> Medir sozinho, sem pedir ajuda, muda o dia a dia.</li>
+            <li><strong>Pesquisa aplicada.</strong> Já publicamos trabalhos em diversos eventos científicos.</li>
+            <li><strong>Escuta real.</strong> Cada produto nasce de uma demanda concreta de quem usa.</li>
+            <li><strong>Acesso de verdade.</strong> Tecnologia assistiva a preço que cabe no bolso.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin-top:56px">Nossos profissionais</h3>
+      <div class="equipe">
+        <div class="pessoa">
+          <div class="avatar" aria-hidden="true">CL</div>
+          <strong>Profª Drª Christiane Lima Ferreira Lemos</strong>
+          <span>Diretora geral e idealizadora</span>
+        </div>
+        <div class="pessoa">
+          <div class="avatar" aria-hidden="true">CN</div>
+          <strong>Camilly Cristine Nunes da Silva</strong>
+          <span>Marca e representação</span>
+        </div>
+        <div class="pessoa">
+          <div class="avatar" aria-hidden="true">EG</div>
+          <strong>Eduardo Gomes</strong>
+          <span>Produção e confecção</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="secao" id="contato" aria-labelledby="tit-contato" data-esconder-em-manutencao>
+    <div class="container">
+      <div class="cabecalho-secao">
+        <p class="olho">Contato</p>
+        <h2 id="tit-contato">Fale com a gente</h2>
+        <p>Tem uma dúvida ou uma necessidade específica? A nossa ouvidoria responde.</p>
+      </div>
+      <div class="contato-grade">
+        <ul class="lista-contato">
+          <li>
+            <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <div><strong>Telefone e WhatsApp</strong><a href="https://wa.me/5598987154590" target="_blank" rel="noopener">(98) 9 8715-4590</a></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 6 10-6"/></svg></span>
+            <div><strong>E-mail</strong><a href="mailto:nuptec2.0@gmail.com">nuptec2.0@gmail.com</a></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><strong>Endereço</strong><a href="https://www.google.com/maps/search/?api=1&query=Avenida+dos+Curi%C3%B3s+Vila+Esperan%C3%A7a+S%C3%A3o+Lu%C3%ADs+MA" target="_blank" rel="noopener">Avenida dos Curiós, S/N — Vila Esperança, São Luís/MA</a></div>
+          </li>
+          <li>
+            <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor"/></svg></span>
+            <div><strong>Instagram</strong><a href="https://www.instagram.com/nupitec2.0/" target="_blank" rel="noopener">@nupitec2.0</a></div>
+          </li>
+        </ul>
+        <div class="painel">
+          <h3>Horário de funcionamento</h3>
+          <ul class="horarios">
+            <li><span>Segunda a sexta</span><span>9h — 18h</span></li>
+            <li><span>Sábado</span><span>9h — 18h</span></li>
+            <li><span>Domingo</span><span>Fechado</span></li>
+          </ul>
+          <a class="btn" href="https://wa.me/5598987154590?text=Ol%C3%A1%21%20Vim%20pelo%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank" rel="noopener" style="width:100%;margin-top:22px">Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="secao cta" aria-labelledby="tit-cta" data-esconder-em-manutencao>
+    <div class="container">
+      <h2 id="tit-cta">Autonomia começa com uma medida.</h2>
+      <p>Escolha o seu instrumento audível e fale com a gente. Explicamos o funcionamento, tiramos dúvidas e combinamos a entrega.</p>
+      <a class="btn claro" href="#produtos" style="margin-top:14px">Ver todos os produtos</a>
+    </div>
+  </section>
+</main>
+
+<!-- RODAPÉ -->
+<footer class="rodape">
+  <div class="container">
+    <div>
+      <img src="assets/marca/logo-branco.png" alt="Nupitec">
+      <p>Tecnologia que inclui, autonomia que transforma. Instrumentos de medida audíveis desenvolvidos na Fábrica de Inovação do IFMA – Maracanã.</p>
+    </div>
+    <div>
+      <h4>Navegar</h4>
+      <a href="#inicio">Início</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#sobre">Sobre nós</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <a href="https://wa.me/5598987154590" target="_blank" rel="noopener">(98) 9 8715-4590</a>
+      <a href="mailto:nuptec2.0@gmail.com">nuptec2.0@gmail.com</a>
+      <a href="https://www.instagram.com/nupitec2.0/" target="_blank" rel="noopener">@nupitec2.0</a>
+    </div>
+    <div class="fim">
+      <span>© <span id="ano">2026</span> Nupitec. Todos os direitos reservados.</span>
+      <span>Avenida dos Curiós, S/N — Vila Esperança, São Luís/MA</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ACESSIBILIDADE FLUTUANTE (celular) -->
+<div class="acess-movel">
+  <div class="acess-painel" id="acess-painel" role="dialog" aria-labelledby="acess-titulo" hidden>
+    <h2 id="acess-titulo">Acessibilidade</h2>
+
+    <div class="acess-linha">
+      <span>Tamanho da letra</span>
+      <div class="acess-grupo">
+        <button class="acess-btn" type="button" id="m-menos" aria-label="Diminuir o tamanho da letra">A−</button>
+        <button class="acess-btn" type="button" id="m-normal" aria-label="Voltar ao tamanho normal da letra">A</button>
+        <button class="acess-btn" type="button" id="m-mais" aria-label="Aumentar o tamanho da letra">A+</button>
+      </div>
+    </div>
+
+    <div class="acess-linha">
+      <span>Visual</span>
+      <div class="acess-grupo">
+        <button class="acess-btn" type="button" id="m-contraste" aria-pressed="false">Alto contraste</button>
+      </div>
+    </div>
+
+    <div class="acess-linha">
+      <span>Áudio</span>
+      <div class="acess-grupo">
+        <button class="acess-btn" type="button" id="m-ler" aria-pressed="false">▶ Ouvir a página</button>
+      </div>
+    </div>
+
+    <button class="acess-fechar" type="button" id="m-fechar">Fechar</button>
+  </div>
+
+  <button class="acess-fab" id="acess-fab" type="button" aria-expanded="false" aria-controls="acess-painel"
+          aria-label="Opções de acessibilidade">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <circle cx="12" cy="7.4" r="1.5" fill="currentColor" stroke="none"/>
+      <path d="M7 10.2h10"/>
+      <path d="M12 10.2v4.1"/>
+      <path d="m12 14.3-2 3.6"/>
+      <path d="m12 14.3 2 3.6"/>
+    </svg>
+  </button>
+</div>
+
+<a class="zap" href="https://wa.me/5598987154590?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Nupitec." target="_blank" rel="noopener" aria-label="Falar com a Nupitec no WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.2 1.3-1.9 1.4-.5.1-1.2.2-3.5-.7-2.9-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.5-.3.3c-.1.1-.2.3-.1.5.2.4.8 1.4 1.7 2.2 1.2 1 2.1 1.4 2.4 1.5.2.1.4.1.6-.1l.9-1c.2-.2.3-.2.6-.1l2 1c.3.1.5.2.5.4.1.2.1.9-.1 1.5z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<div class="so-leitor" role="status" aria-live="polite" id="aviso"></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  'use strict';
+  var CFG = window.NUPITEC_CONFIG || {};
+  var ZAP = CFG.whatsapp || '5598987154590';
+  var SUPA = (CFG.supabaseUrl && CFG.supabaseAnonKey)
+    ? { url: String(CFG.supabaseUrl).replace(/\/+$/,''), key: CFG.supabaseAnonKey }
+    : null;
+
+  /* ---------- armazenamento seguro (navegação anônima, file://, cookies bloqueados) ---------- */
+  var _mem = {};
+  var LS = {
+    get: function(k){ try{ return localStorage.getItem(k); }catch(e){ return (k in _mem) ? _mem[k] : null; } },
+    set: function(k,v){ try{ localStorage.setItem(k,v); }catch(e){ _mem[k] = v; } },
+    del: function(k){ try{ localStorage.removeItem(k); }catch(e){ delete _mem[k]; } }
+  };
+  var SS = {
+    get: function(k){ try{ return sessionStorage.getItem(k); }catch(e){ return (k in _mem) ? _mem[k] : null; } },
+    set: function(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){ _mem[k] = v; } },
+    del: function(k){ try{ sessionStorage.removeItem(k); }catch(e){ delete _mem[k]; } }
+  };
+
+
+  /* ---------- ano ---------- */
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  /* ---------- menu mobile ---------- */
+  var btnMenu = document.getElementById('btn-menu'), nav = document.getElementById('nav');
+  btnMenu.addEventListener('click', function(){
+    var aberto = nav.classList.toggle('aberto');
+    btnMenu.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ nav.classList.remove('aberto'); btnMenu.setAttribute('aria-expanded','false'); }
+  });
+
+  function avisar(msg){ document.getElementById('aviso').textContent = msg; }
+  function el(id){ return document.getElementById(id); }
+
+  /* =====================================================================
+     ACESSIBILIDADE
+     Os mesmos comandos aparecem na barra do topo (computador) e no botão
+     redondo do canto (celular). As duas interfaces mexem no mesmo estado.
+     ===================================================================== */
+
+  var LER_PARADO = '▶ Ouvir a página', LER_TOCANDO = '■ Parar leitura';
+  var botoesContraste = [el('btn-contraste'), el('m-contraste')];
+  var botoesLer       = [el('btn-ler'),       el('m-ler')];
+
+  /* ---------- tamanho da fonte ---------- */
+  var fonte = parseFloat(LS.get('nupitec_fonte') || '1');
+  document.documentElement.style.setProperty('--fonte', fonte);
+  function aplicarFonte(){
+    fonte = Math.min(1.5, Math.max(0.9, Math.round(fonte * 10) / 10));
+    document.documentElement.style.setProperty('--fonte', fonte);
+    LS.set('nupitec_fonte', String(fonte));
+    avisar('Tamanho da letra: ' + Math.round(fonte * 100) + ' por cento');
+  }
+  [['btn-mais','m-mais', 0.1], ['btn-menos','m-menos', -0.1], ['btn-normal','m-normal', 0]]
+    .forEach(function(t){
+      [el(t[0]), el(t[1])].forEach(function(b){
+        if(!b) return;
+        b.addEventListener('click', function(){
+          if(t[2] === 0) fonte = 1; else fonte += t[2];
+          aplicarFonte();
+        });
+      });
+    });
+
+  /* ---------- alto contraste ---------- */
+  function aplicarContraste(ligado){
+    document.documentElement.setAttribute('data-contraste', ligado ? 'alto' : 'normal');
+    botoesContraste.forEach(function(b){ if(b) b.setAttribute('aria-pressed', ligado ? 'true' : 'false'); });
+    LS.set('nupitec_contraste', ligado ? '1' : '0');
+  }
+  aplicarContraste(LS.get('nupitec_contraste') === '1');
+  botoesContraste.forEach(function(b){
+    if(!b) return;
+    b.addEventListener('click', function(){
+      var ligar = b.getAttribute('aria-pressed') !== 'true';
+      aplicarContraste(ligar);
+      avisar(ligar ? 'Alto contraste ativado' : 'Alto contraste desativado');
+    });
+  });
+
+  /* ---------- leitura em voz alta ---------- */
+  var temVoz = 'speechSynthesis' in window;
+  if(!temVoz) botoesLer.forEach(function(b){ if(b) b.hidden = true; });
+
+  function marcarLeitura(tocando){
+    botoesLer.forEach(function(b){
+      if(!b) return;
+      b.setAttribute('aria-pressed', tocando ? 'true' : 'false');
+      b.textContent = tocando ? LER_TOCANDO : LER_PARADO;
+    });
+  }
+  function falar(texto, aoTerminar){
+    if(!temVoz) return;
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(texto);
+    u.lang = 'pt-BR'; u.rate = 0.98;
+    u.onend = u.onerror = function(){ if(aoTerminar) aoTerminar(); };
+    window.speechSynthesis.speak(u);
+  }
+  botoesLer.forEach(function(b){
+    if(!b) return;
+    b.addEventListener('click', function(){
+      if(b.getAttribute('aria-pressed') === 'true'){
+        window.speechSynthesis.cancel();
+        marcarLeitura(false);
+        return;
+      }
+      var alvo = el('conteudo');
+      var texto = String(alvo.innerText || alvo.textContent || '').replace(/\s+/g,' ').trim();
+      if(!texto){ marcarLeitura(false); return; }
+      marcarLeitura(true);
+      falar(texto.slice(0, 4500), function(){ marcarLeitura(false); });
+    });
+  });
+
+  /* ---------- botão redondo do celular ---------- */
+  (function(){
+    var fab = el('acess-fab'), painel = el('acess-painel'), fechar = el('m-fechar');
+    if(!fab || !painel) return;
+    function abrir(v){
+      painel.hidden = !v;
+      fab.setAttribute('aria-expanded', v ? 'true' : 'false');
+      fab.setAttribute('aria-label', v ? 'Fechar opções de acessibilidade' : 'Opções de acessibilidade');
+      if(v) painel.querySelector('.acess-btn').focus();
+    }
+    fab.addEventListener('click', function(){ abrir(painel.hidden); });
+    fechar.addEventListener('click', function(){ abrir(false); fab.focus(); });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !painel.hidden){ abrir(false); fab.focus(); }
+    });
+    document.addEventListener('click', function(e){
+      if(painel.hidden) return;
+      if(!painel.contains(e.target) && !fab.contains(e.target)) abrir(false);
+    });
+  })();
+
+  /* ---------- métricas no banco (todos os visitantes) ---------- */
+  function registrarNoBanco(tipo, produto){
+    if(!SUPA || CFG.metricas === false) return;
+    try{
+      fetch(SUPA.url + '/rest/v1/eventos', {
+        method: 'POST',
+        headers: { 'apikey': SUPA.key, 'Authorization': 'Bearer ' + SUPA.key,
+                   'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ tipo: tipo, produto: produto || null }),
+        keepalive: true
+      }).catch(function(){});
+    }catch(e){}
+  }
+
+  /* ---------- estatísticas simples (neste navegador) ---------- */
+  function stats(){
+    try { return JSON.parse(LS.get('nupitec_stats') || '{}'); } catch(e){ return {}; }
+  }
+  function salvarStats(s){ try{ LS.set('nupitec_stats', JSON.stringify(s)); }catch(e){} }
+  (function registrarVisita(){
+    registrarNoBanco('visita', null);
+    var s = stats();
+    s.visitas = (s.visitas || 0) + 1;
+    s.ultimaVisita = new Date().toISOString();
+    var hoje = new Date().toISOString().slice(0,10);
+    s.porDia = s.porDia || {};
+    s.porDia[hoje] = (s.porDia[hoje] || 0) + 1;
+    salvarStats(s);
+  })();
+  function registrarClique(id, nome){
+    registrarNoBanco('compra', nome || id);
+    var s = stats();
+    s.cliques = s.cliques || {};
+    s.cliques[id] = s.cliques[id] || { nome: nome, total: 0 };
+    s.cliques[id].nome = nome;
+    s.cliques[id].total++;
+    s.totalCliques = (s.totalCliques || 0) + 1;
+    salvarStats(s);
+  }
+
+  /* ---------- produtos ---------- */
+  function moeda(v){
+    return Number(v).toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+  }
+  function esc(t){
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+    });
+  }
+  function renderizar(produtos){
+    var grade = document.getElementById('grade-produtos');
+    var lista = (produtos || []).filter(function(p){ return p.ativo !== false; });
+    document.getElementById('num-produtos').textContent = lista.length;
+    if(!lista.length){
+      grade.innerHTML = '<p class="vazio">Nenhum produto cadastrado no momento. Volte em breve!</p>';
+      return;
+    }
+    grade.innerHTML = lista.map(function(p){
+      var de = Number(p.precoDe) || 0, por = Number(p.precoPor) || 0;
+      var temDesconto = de > por && por > 0;
+      var off = temDesconto ? Math.round((1 - por/de) * 100) : 0;
+      var msg = encodeURIComponent('Olá! Vim pelo site da Nupitec e tenho interesse no produto: ' + p.nome + '.');
+      var imagem = p.imagem || 'assets/produtos/balanca.svg';
+      var textoVoz = p.nome + '. ' + (p.descricao || '') + ' Preço: ' + (por ? moeda(por) : 'sob consulta') + '.';
+      return '' +
+      '<article class="cartao">' +
+        '<div class="capa">' +
+          '<img src="' + esc(imagem) + '" alt="' + esc(p.nome) + '" loading="lazy">' +
+          (temDesconto ? '<span class="tag-desconto">−' + off + '%</span>' : '') +
+          (p.destaque ? '<span class="tag-destaque">Mais vendido</span>' : '') +
+        '</div>' +
+        '<div class="corpo">' +
+          '<h3>' + esc(p.nome) + '</h3>' +
+          '<p class="desc">' + esc(p.descricao) + '</p>' +
+          '<div class="precos">' +
+            (temDesconto ? '<span class="preco-de"><span class="so-leitor">De </span>' + moeda(de) + '</span>' : '') +
+            '<span class="preco-por"><span class="so-leitor">' + (temDesconto ? 'Por ' : 'Preço ') + '</span>' + (por ? moeda(por) : 'Sob consulta') + '</span>' +
+          '</div>' +
+          '<div class="acoes">' +
+            '<a class="btn" href="https://wa.me/' + ZAP + '?text=' + msg + '" target="_blank" rel="noopener" data-compra="' + esc(p.id) + '" data-nome="' + esc(p.nome) + '">Comprar</a>' +
+            '<button class="btn-ouvir" type="button" data-voz="' + esc(textoVoz) + '" aria-label="Ouvir a descrição do produto ' + esc(p.nome) + '">' +
+              '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    grade.querySelectorAll('[data-compra]').forEach(function(a){
+      a.addEventListener('click', function(){ registrarClique(a.dataset.compra, a.dataset.nome); });
+    });
+    grade.querySelectorAll('[data-voz]').forEach(function(b){
+      b.addEventListener('click', function(){ falar(b.dataset.voz); });
+    });
+  }
+
+  /* =====================================================================
+     CARREGAMENTO DOS PRODUTOS
+     A única fonte é o Supabase. Não existe cópia dos produtos dentro do
+     site: se o banco não responder, o site entra em manutenção em vez de
+     mostrar dados velhos.
+     ===================================================================== */
+
+  function manutencao(motivo){
+    var telefone = '(98) 9 8715-4590';
+    var cartao =
+      '<div class="manutencao" role="status">' +
+        '<span class="manutencao-ico" aria-hidden="true">' +
+          '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16.2h.01"/></svg>' +
+        '</span>' +
+        '<h3>Estamos em manutenção</h3>' +
+        '<p>Nossa loja está passando por uma atualização rápida e os produtos voltam em instantes. ' +
+        'Enquanto isso, você pode falar direto com a nossa equipe — atendemos e explicamos tudo.</p>' +
+        '<div class="manutencao-acoes">' +
+          '<a class="btn" href="https://wa.me/' + ZAP + '?text=' +
+            encodeURIComponent('Olá! Entrei no site da Nupitec e gostaria de falar sobre os produtos.') +
+            '" target="_blank" rel="noopener">Falar no WhatsApp</a>' +
+          '<a class="btn secundario" href="tel:+55' + ZAP.slice(2) + '">Ligar: ' + telefone + '</a>' +
+        '</div>' +
+        (motivo ? '<p class="manutencao-motivo">' + esc(motivo) + '</p>' : '') +
+      '</div>';
+
+    document.getElementById('grade-produtos').innerHTML = cartao;
+    document.getElementById('num-produtos').textContent = '—';
+
+    var faixa = document.getElementById('faixa-manutencao');
+    if(faixa) faixa.hidden = false;
+
+    if(CFG.manutencao === 'pagina'){
+      document.querySelectorAll('[data-esconder-em-manutencao]').forEach(function(s){ s.hidden = true; });
+      var alvo = document.getElementById('produtos');
+      if(alvo && alvo.scrollIntoView) alvo.scrollIntoView({ block: 'start' });
+    }
+  }
+
+  if(!SUPA){
+    manutencao('O site ainda não foi conectado ao banco de dados. Preencha o config.js.');
+  } else {
+    var q = '/rest/v1/produtos?select=slug,nome,descricao,preco_de,preco_por,imagem,destaque,ativo'
+          + '&ativo=eq.true&order=ordem.asc,criado_em.asc';
+    fetch(SUPA.url + q, { headers: { 'apikey': SUPA.key, 'Authorization': 'Bearer ' + SUPA.key } })
+      .then(function(r){ if(!r.ok) throw new Error('resposta ' + r.status); return r.json(); })
+      .then(function(linhas){
+        if(!Array.isArray(linhas)) throw new Error('formato inesperado');
+        if(!linhas.length) return manutencao('');
+        renderizar(linhas.map(function(p){
+          return { id: p.slug, nome: p.nome, descricao: p.descricao,
+                   precoDe: p.preco_de, precoPor: p.preco_por,
+                   imagem: p.imagem, destaque: p.destaque, ativo: p.ativo };
+        }));
+      })
+      .catch(function(){ manutencao(''); });
+  }
+})();
+</script>
+</body>
+</html>
